@@ -6,7 +6,7 @@ API IRPI может работать практически на любой пл
  
  - библиотека тестируемого алгоритма с совместимым с API IRPI интерфейсом (подробнее о её создании можно прочитать [здесь](https://github.com/rusbiometrics/IRPV/wiki/How-to-write-an-interface)),
  
- - исходный код проекта IRPI их репозитория https://github.com/rusbiometrics/IRPI.git
+ - исходный код проекта IRPI из репозитория https://github.com/rusbiometrics/IRPI.git
  
  - базовая часть библиотеки Qt5.
  

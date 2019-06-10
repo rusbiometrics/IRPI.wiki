@@ -100,7 +100,7 @@ NullImplIRPI1N::createTemplate(const Image &img,
 ReturnStatus NullImplIRPI1N::finalizeEnrollment(const std::vector<std::pair<size_t, std::vector<uint8_t>>> &vtempl)
 {
 	// Здесь мы должны запомнить все регистрационные шаблоны и, при необходимости,
-	// провести их окончательные преобразования регистрационных шаблонов  
+	// провести их окончательные преобразования  
     for(size_t i = 0; i < vtempl.size(); ++i)
         labels.push_back(vtempl[i].first);
     return ReturnCode::Success;

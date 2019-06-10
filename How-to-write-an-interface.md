@@ -123,8 +123,9 @@ NullImplIRPI1N::identifyTemplate(
         vector<Candidate> &candidateList,
         bool &decision)
 {
-    // Здесь алгоритм должен провести идентификацию и записать её результаты в вектор кандидатов
-    // Наш алгоритм-болванка всегда будет генерировать одинаковый вектор кандидатов
+    // Здесь алгоритм должен провести идентификацию
+    // и записать её результаты в вектор кандидатов
+    // Наш алгоритм-болванка всегда будет создавать одинаковый вектор кандидатов
     for(size_t i = 0; i < candidateListLength; i++) {
         if(i < labels.size())
             candidateList.push_back(Candidate(true, labels[i], candidateListLength-i));

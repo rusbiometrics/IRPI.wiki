@@ -76,9 +76,8 @@ NullImplIRPI1N::~NullImplIRPI1N() {}
 ReturnStatus
 NullImplIRPI1N::initializeEnrollmentSession(const string &configDir)
 {
-	// Здесь мы должны переключить наш алгоритм в режим регистрации
-	
-	// Необходимые для этого ресурсы можно загрузить с диска
+    // Здесь мы должны переключить наш алгоритм в режим регистрации	
+    // Необходимые для этого ресурсы можно загрузить с диска
     this->configDir = configDir;
     return ReturnStatus(ReturnCode::Success);
 }
@@ -88,19 +87,21 @@ NullImplIRPI1N::createTemplate(const Image &img,
         TemplateRole role,
         vector<uint8_t> &templ)
 {
-	// Здесь мы должны обработать входные данные и сгенерировать биометрический шаблон
-	
-	// Наш алгоритм-болванка будет генерировать одинаковый шаблон для любых входных данных
+    // Здесь мы должны обработать входные данные и создать биометрический шаблон	
+    // Наш алгоритм-болванка будет генерировать одинаковый шаблон для любых входных данных
     string blurb{"Long time ago in a galaxy far far away..."};
     templ.resize(blurb.size());
     memcpy(templ.data(), blurb.c_str(), blurb.size());
     return ReturnStatus(ReturnCode::Success);
 }
 
-ReturnStatus NullImplIRPI1N::finalizeEnrollment(const std::vector<std::pair<size_t, std::vector<uint8_t>>> &vtempl)
+ReturnStatus
+NullImplIRPI1N::finalizeEnrollment(
+const std::vector<std::pair<size_t, std::vector<uint8_t>>> &vtempl)
 {
-	// Здесь мы должны запомнить все регистрационные шаблоны и, при необходимости,
-	// провести их окончательные преобразования  
+    // Здесь мы должны запомнить все регистрационные шаблоны и, при необходимости,
+    // провести с ними окончательные преобразования
+    // Для алгоритма-болванки запомним только зарегистрированные метки     
     for(size_t i = 0; i < vtempl.size(); ++i)
         labels.push_back(vtempl[i].first);
     return ReturnCode::Success;
@@ -109,9 +110,8 @@ ReturnStatus NullImplIRPI1N::finalizeEnrollment(const std::vector<std::pair<size
 ReturnStatus
 NullImplIRPI1N::initializeIdentificationSession(const string &configDir)
 {
-	// Здесь мы должны переключить наш алгоритм в режим идентификации
-	
-	// Необходимые для этого ресурсы можно загрузить с диска
+    // Здесь мы должны переключить наш алгоритм в режим идентификации	
+    // Необходимые для этого ресурсы можно загрузить с диска
     this->configDir = configDir;
     return ReturnCode::Success;
 }
@@ -123,9 +123,8 @@ NullImplIRPI1N::identifyTemplate(
         vector<Candidate> &candidateList,
         bool &decision)
 {
-	// Здесь алгоритм должен провести идентификацию и записать её результаты в вектор кандидатов
-
-	// Наш алгоритм для любого входного шаблона будет генерировать одинаковый вектор кандидатов
+    // Здесь алгоритм должен провести идентификацию и записать её результаты в вектор кандидатов
+    // Наш алгоритм-болванка всегда будет генерировать одинаковый вектор кандидатов
     for(size_t i = 0; i < candidateListLength; i++) {
         if(i < labels.size())
             candidateList.push_back(Candidate(true, labels[i], candidateListLength-i));
@@ -136,12 +135,11 @@ NullImplIRPI1N::identifyTemplate(
     decision = true;
     return ReturnCode::Success;
 }
-
-// Обратите внимание, что здесь определяется статический метод базового абстрактного класса IdentInterface 
+ 
 shared_ptr<IdentInterface>
 IdentInterface::getImplementation()
 {
-	// Возвращаем указатель на экземпляр нашего класса NullImplIRPI1N
+    // Возвращаем указатель на экземпляр класса NullImplIRPI1N
     return make_shared<NullImplIRPI1N>();
 }
 ```  

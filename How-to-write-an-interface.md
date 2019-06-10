@@ -174,7 +174,7 @@ mv irpi_1N_null_0_cpu.so /IRPI/API_bin/irpi_1N_null_0_cpu
 ```bash
 mkdir build
 cd build
-qmake ../nullImpl/nullimplirpv11.pro
+qmake ../nullImpl/nullimplirpi1N.pro
 make
 ```
 
